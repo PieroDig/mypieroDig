@@ -38,9 +38,10 @@ jobs:
         run: cargo test --release --locked
 
       - name: Compila l'APK
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
         run: |
+          # cargo-ndk cerca l'NDK in ANDROID_NDK_HOME; il runner imposta ANDROID_NDK_ROOT.
+          export ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_ROOT}}"
+          echo "NDK: $ANDROID_NDK_HOME"
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest assembleRelease
 

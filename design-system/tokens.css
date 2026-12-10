@@ -1,0 +1,97 @@
+/*
+ * Design tokens, extracted from the "Decodifica SDOCX" tool.
+ * Light theme is the default. Dark follows the OS setting unless
+ * <html data-theme="light"> or <html data-theme="dark"> forces one.
+ */
+
+:root {
+  /* Color: surfaces */
+  --color-paper: #f3f5f9;      /* page background */
+  --color-surface: #ffffff;    /* bars, panels, cards */
+  --color-sheet: #e7ebf2;      /* recessed canvas behind documents */
+  --color-line: #d5dbe6;       /* borders and dividers */
+
+  /* Color: text */
+  --color-ink: #18202e;        /* primary text */
+  --color-muted: #5d6878;      /* secondary text, labels */
+
+  /* Color: accent */
+  --color-accent: #1f4fd8;
+  --color-accent-ink: #ffffff; /* text on accent */
+
+  /* Color: status */
+  --color-good: #1c7a4a;
+  --color-warn: #a15c00;
+  --color-bad: #b3261e;
+
+  /* Typography */
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --text-xs: 11px;    /* chips, page badges */
+  --text-sm: 12.5px;  /* meta, counts, captions */
+  --text-md: 13px;    /* tables, options */
+  --text-base: 15px;  /* body */
+  --text-lg: 18px;    /* app title, card headings */
+  --text-stat: 22px;  /* stat tile numbers */
+  --leading: 1.45;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-tight: -0.01em;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 22px;
+  --space-7: 26px;
+
+  /* Radius */
+  --radius-sm: 4px;    /* small badges */
+  --radius-md: 6px;    /* buttons, inputs, list rows */
+  --radius-lg: 8px;    /* tiles, table wrappers */
+  --radius-xl: 10px;   /* cards */
+  --radius-pill: 999px;
+
+  /* Borders, focus, elevation */
+  --border: 1px solid var(--color-line);
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+  --shadow-page: 0 1px 4px rgba(0, 0, 0, 0.25);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: #12161d;
+    --color-surface: #1a202a;
+    --color-sheet: #0c1016;
+    --color-line: #2c3545;
+    --color-ink: #e8ecf3;
+    --color-muted: #9aa6b8;
+    --color-accent: #7ea2ff;
+    --color-accent-ink: #0c1220;
+    --color-good: #5fcf95;
+    --color-warn: #f0b35a;
+    --color-bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-paper: #12161d;
+  --color-surface: #1a202a;
+  --color-sheet: #0c1016;
+  --color-line: #2c3545;
+  --color-ink: #e8ecf3;
+  --color-muted: #9aa6b8;
+  --color-accent: #7ea2ff;
+  --color-accent-ink: #0c1220;
+  --color-good: #5fcf95;
+  --color-warn: #f0b35a;
+  --color-bad: #ff8a80;
+  color-scheme: dark;
+}

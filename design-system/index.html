@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Layout for this demo page only */
+  main { max-width: 1080px; margin: 0 auto; padding: var(--space-5) var(--space-5) 64px; }
+  section { margin-top: 40px; }
+  section > h2 { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+  .swatch { border: var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+  .swatch i { display: block; height: 56px; border-bottom: var(--border); }
+  .swatch div { padding: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+  .swatch code { font-family: var(--font-mono); color: var(--color-muted); }
+  .type-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: var(--border); }
+  .type-row code { font: var(--text-sm) var(--font-mono); color: var(--color-muted); }
+  .space-row { display: flex; align-items: center; gap: var(--space-4); font: var(--text-sm) var(--font-mono); color: var(--color-muted); }
+  .space-row b { display: block; height: 12px; background: var(--color-accent); border-radius: 2px; }
+  .radii { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .radii div { width: 72px; height: 56px; border: 2px solid var(--color-accent); display: grid; place-items: center; font: var(--text-xs) var(--font-mono); color: var(--color-muted); }
+  .app { border: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .app-body { display: grid; grid-template-columns: 260px 1fr; min-height: 320px; }
+  .app aside { background: var(--color-surface); border-right: var(--border); }
+  .app aside .tools { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); border-bottom: var(--border); }
+  @media (max-width: 760px) { .app-body { grid-template-columns: 1fr; } .app aside { border-right: none; border-bottom: var(--border); } .type-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="ds">
+
+<header class="ds-header">
+  <h1 class="ds-header__title">Design system <span class="ds-mono" style="color:var(--color-accent)">v0.1</span></h1>
+  <div class="ds-tabs" role="tablist" aria-label="Theme">
+    <button class="ds-tab" role="tab" data-theme-choice="" aria-selected="true" type="button">System</button>
+    <button class="ds-tab" role="tab" data-theme-choice="light" aria-selected="false" type="button">Light</button>
+    <button class="ds-tab" role="tab" data-theme-choice="dark" aria-selected="false" type="button">Dark</button>
+  </div>
+  <div class="ds-header__status" role="status">Tokens and components from the SDOCX decoder</div>
+</header>
+
+<main>
+  <section>
+    <h2>Color</h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+    <div class="type-row"><code>stat · mono 22/500</code><span class="ds-mono" style="font-size:var(--text-stat);font-weight:500">1,284</span></div>
+    <div class="type-row"><code>lg · 18/600</code><span style="font-size:var(--text-lg);font-weight:600;letter-spacing:var(--tracking-tight)">Heading text</span></div>
+    <div class="type-row"><code>base · 15/400</code><span>Body text in IBM Plex Sans, line height 1.45.</span></div>
+    <div class="type-row"><code>md · 13/400</code><span style="font-size:var(--text-md)">Table cells and options</span></div>
+    <div class="type-row"><code>sm · 12.5 mono</code><span class="ds-mono ds-muted" style="font-size:var(--text-sm)">12 pages · 3.4 MB</span></div>
+    <div class="type-row"><code>xs · 11/500 mono</code><span class="ds-mono" style="font-size:var(--text-xs);font-weight:500">BADGE</span></div>
+  </section>
+
+  <section>
+    <h2>Spacing and radius</h2>
+    <div id="spaces" style="display:grid;gap:6px;margin-bottom:var(--space-5)"></div>
+    <div class="radii">
+      <div style="border-radius:var(--radius-sm)">sm 4</div>
+      <div style="border-radius:var(--radius-md)">md 6</div>
+      <div style="border-radius:var(--radius-lg)">lg 8</div>
+      <div style="border-radius:var(--radius-xl)">xl 10</div>
+      <div style="border-radius:var(--radius-pill)">pill</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Buttons and inputs</h2>
+    <div class="row">
+      <button class="ds-btn ds-btn--primary" type="button">Primary</button>
+      <button class="ds-btn" type="button">Default</button>
+      <button class="ds-btn" type="button" disabled>Disabled</button>
+      <label class="ds-option"><input type="checkbox" checked> Option</label>
+    </div>
+    <div style="max-width:320px;margin-top:var(--space-4)"><input class="ds-input" type="search" placeholder="Search by title or folder" aria-label="Search"></div>
+  </section>
+
+  <section>
+    <h2>Chips</h2>
+    <div class="row">
+      <span class="ds-chip">neutral</span>
+      <span class="ds-chip ds-chip--accent">PDF</span>
+      <span class="ds-chip ds-chip--good">92%</span>
+      <span class="ds-chip ds-chip--warn">71%</span>
+      <span class="ds-chip ds-chip--bad">needs review</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Stat tiles</h2>
+    <div class="ds-tiles">
+      <div class="ds-tile"><b class="ds-tile__value">48/52</b><span class="ds-tile__label">notes analysed</span></div>
+      <div class="ds-tile"><b class="ds-tile__value">12,406</b><span class="ds-tile__label">objects found</span></div>
+      <div class="ds-tile"><b class="ds-tile__value">98.7%</b><span class="ds-tile__label">decoded without warnings</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Table</h2>
+    <div class="ds-table-wrap"><table class="ds-table">
+      <thead><tr><th>Note</th><th>Folder</th><th class="ds-num">Pages</th><th class="ds-num">Strokes</th><th class="ds-num">Similarity</th></tr></thead>
+      <tbody>
+        <tr class="ds-row-link"><td>Linear algebra</td><td>Uni/Math</td><td class="ds-num">14</td><td class="ds-num">3,210</td><td class="ds-num"><span class="ds-chip ds-chip--good">94%</span></td></tr>
+        <tr class="ds-row-link"><td>Physics lab</td><td>Uni/Physics</td><td class="ds-num">6</td><td class="ds-num">842</td><td class="ds-num"><span class="ds-chip ds-chip--warn">72%</span></td></tr>
+        <tr class="ds-row-link"><td>Shopping</td><td>Personal</td><td class="ds-num">1</td><td class="ds-num" style="color:var(--color-warn)">0</td><td class="ds-num"><span class="ds-chip ds-chip--bad">41%</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Card and placeholder</h2>
+    <div class="ds-card">
+      <h2>Nothing open yet</h2>
+      <p>Cards hold empty states and onboarding steps. Inline <code>code</code> uses the mono face.</p>
+      <button class="ds-btn ds-btn--primary" type="button">Add files</button>
+    </div>
+    <div class="ds-placeholder" style="margin-top:var(--space-4);max-width:62ch">This page is missing</div>
+  </section>
+
+  <section>
+    <h2>App layout</h2>
+    <div class="app">
+      <div class="ds-bar"><h3 class="ds-bar__title">Linear algebra</h3><span class="ds-bar__meta">14 pages · 3.4 MB</span><button class="ds-btn ds-btn--primary" type="button">Download PDF</button></div>
+      <div class="app-body">
+        <aside>
+          <div class="tools"><input class="ds-input" type="search" placeholder="Search" aria-label="Search notes"><span class="ds-muted" style="font-size:var(--text-sm)">3 notes · 2 with PDF</span></div>
+          <div class="ds-list" role="listbox" aria-label="Notes">
+            <div class="ds-list__item" role="option" aria-current="true" tabindex="0"><span class="ds-list__name">Linear algebra</span><span class="ds-chip ds-chip--accent">PDF</span><span class="ds-list__sub">Lecture · Uni/Math · 14 pp.</span></div>
+            <div class="ds-list__item" role="option" tabindex="0"><span class="ds-list__name">Physics lab</span><span class="ds-chip ds-chip--warn">72%</span><span class="ds-list__sub">Exercise · Uni/Physics · 6 pp.</span></div>
+            <div class="ds-list__item" role="option" tabindex="0"><span class="ds-list__name">Shopping</span><span></span><span class="ds-list__sub">Personal · 1 p.</span></div>
+          </div>
+        </aside>
+        <div class="ds-sheet"><div class="ds-page" style="aspect-ratio:1/1.3;max-width:360px;margin:0 auto"><span class="ds-page__badge">1/14</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const colors = [
+    ['paper', 'Page background'], ['surface', 'Panels and bars'], ['sheet', 'Document canvas'], ['line', 'Borders'],
+    ['ink', 'Primary text'], ['muted', 'Secondary text'], ['accent', 'Accent'], ['accent-ink', 'Text on accent'],
+    ['good', 'Success'], ['warn', 'Warning'], ['bad', 'Error']
+  ];
+  function drawSwatches() {
+    const cs = getComputedStyle(document.documentElement);
+    document.getElementById('swatches').innerHTML = colors.map(([k, label]) =>
+      `<div class="swatch"><i style="background:var(--color-${k})"></i><div>${label}<br><code>--color-${k}</code><br><code>${cs.getPropertyValue('--color-' + k).trim()}</code></div></div>`).join('');
+  }
+  document.getElementById('spaces').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n =>
+    `<div class="space-row"><span style="width:80px">space-${n}</span><b style="width:var(--space-${n})"></b><span>${getComputedStyle(document.documentElement).getPropertyValue('--space-' + n).trim()}</span></div>`).join('');
+  for (const tab of document.querySelectorAll('[data-theme-choice]')) tab.onclick = () => {
+    const t = tab.dataset.themeChoice;
+    if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+    for (const x of document.querySelectorAll('[data-theme-choice]')) x.setAttribute('aria-selected', x === tab);
+    drawSwatches();
+  };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawSwatches);
+  drawSwatches();
+</script>
+</body>
+</html>

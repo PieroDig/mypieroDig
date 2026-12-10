@@ -1,0 +1,247 @@
+/*
+ * Components, built on tokens.css. Load tokens.css first.
+ * Every class is prefixed with "ds-" so it can sit next to other CSS.
+ */
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+.ds {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--text-base) / var(--leading) var(--font-body);
+}
+.ds button, .ds input, .ds select { font: inherit; color: inherit; }
+.ds :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.ds-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ds-muted { color: var(--color-muted); }
+
+/* Button */
+.ds-btn {
+  border: var(--border);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 6px var(--space-4);
+  cursor: pointer;
+}
+.ds-btn:hover { border-color: var(--color-accent); }
+.ds-btn:disabled { opacity: 0.5; cursor: default; }
+.ds-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+  font-weight: var(--weight-medium);
+}
+
+/* Inputs */
+.ds-input {
+  width: 100%;
+  padding: 6px var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+.ds-option {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+
+/* App header */
+.ds-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: var(--border);
+  background: var(--color-surface);
+}
+.ds-header__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  margin: 0 var(--space-2) 0 0;
+}
+.ds-header__status {
+  flex: 1;
+  min-width: 160px;
+  text-align: right;
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+
+/* Tabs */
+.ds-tabs { display: flex; gap: var(--space-1); }
+.ds-tab {
+  border: none;
+  background: none;
+  padding: 6px var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.ds-tab[aria-selected="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+
+/* Toolbar (section header bar) */
+.ds-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: var(--border);
+  background: var(--color-surface);
+}
+.ds-bar__title {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  text-wrap: balance;
+}
+.ds-bar__meta { font: var(--text-sm) var(--font-mono); color: var(--color-muted); }
+
+/* Sidebar list */
+.ds-list { padding: var(--space-1); }
+.ds-list__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-2);
+  padding: 7px 9px;
+  border-radius: var(--radius-md);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.ds-list__item:hover { background: var(--color-paper); }
+.ds-list__item[aria-current="true"] {
+  background: var(--color-paper);
+  border-left-color: var(--color-accent);
+}
+.ds-list__name { font-size: 14px; overflow-wrap: anywhere; }
+.ds-list__sub {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Chip */
+.ds-chip {
+  display: inline-block;
+  font: var(--weight-medium) var(--text-xs) / 1 var(--font-mono);
+  padding: 3px 6px;
+  border-radius: var(--radius-pill);
+  border: var(--border);
+  white-space: nowrap;
+}
+.ds-chip--accent { color: var(--color-accent); border-color: var(--color-accent); }
+.ds-chip--good { color: var(--color-good); border-color: var(--color-good); }
+.ds-chip--warn { color: var(--color-warn); border-color: var(--color-warn); }
+.ds-chip--bad { color: var(--color-bad); border-color: var(--color-bad); }
+
+/* Stat tiles */
+.ds-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+.ds-tile {
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+.ds-tile__value {
+  display: block;
+  font: var(--weight-medium) var(--text-stat) / 1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ds-tile__label { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Table */
+.ds-table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+}
+.ds-table { border-collapse: collapse; width: 100%; font-size: var(--text-md); }
+.ds-table th, .ds-table td {
+  padding: 6px var(--space-3);
+  border-bottom: var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.ds-table th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.ds-table .ds-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ds-table tr.ds-row-link { cursor: pointer; }
+.ds-table tr.ds-row-link:hover td { background: var(--color-paper); }
+
+/* Card (empty states, onboarding) */
+.ds-card {
+  max-width: 62ch;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-7);
+}
+.ds-card h2 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.ds-card p, .ds-card li { color: var(--color-muted); }
+.ds-card code { font-family: var(--font-mono); color: var(--color-ink); }
+
+/* Document canvas */
+.ds-sheet { background: var(--color-sheet); padding: var(--space-5); }
+.ds-page {
+  position: relative;
+  background: #fff;
+  box-shadow: var(--shadow-page);
+}
+.ds-page__badge {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  font: var(--text-xs) var(--font-mono);
+  background: rgba(24, 32, 46, 0.75);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+/* Placeholder (missing content) */
+.ds-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}
